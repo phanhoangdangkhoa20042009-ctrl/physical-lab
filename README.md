@@ -1,8 +1,24 @@
-# Physical Lab — Phòng Thí Nghiệm Vật Lý Ảo 3D & Bộ Não Tri Thức
+<div align="center">
+
+# ⚛️ Physical Lab — Phòng Thí Nghiệm Vật Lý Ảo 3D & Bộ Não Tri Thức
 
 **Mô phỏng Vật Lý Phổ Thông Việt Nam tương tác thời gian thực | Interactive 3D/2D High School Physics Simulation & Knowledge Lab**
 
-> **Ngôn ngữ / Language:** [Tiếng Việt (Quick Links)](#-mục-lục-tiếng-việt) • [English (Quick Links)](#-english-table-of-contents) • [Hướng Dẫn Sử Dụng (`docs/USER_GUIDE.md`)](docs/USER_GUIDE.md) • [14 Phòng Thí Nghiệm (`docs/LAB_MODULES.md`)](docs/LAB_MODULES.md) • [Cài Đặt & Kiến Trúc (`docs/SETUP_AND_ARCHITECTURE.md`)](docs/SETUP_AND_ARCHITECTURE.md)
+[![Author](https://img.shields.io/badge/T%C3%A1c%20Gi%E1%BA%A3-Phan%20Ho%C3%A0ng%20%C4%90%C4%83ng%20Khoa-C83000?style=for-the-badge&logo=github&logoColor=white)](#6-tác-giả--dự-án-nghiên-cứu--author--research-spotlight)
+[![Class](https://img.shields.io/badge/L%E1%BB%9Bp-12%20L%C3%BD-263D5B?style=for-the-badge&logo=academia&logoColor=white)](#6-tác-giả--dự-án-nghiên-cứu--author--research-spotlight)
+[![School](https://img.shields.io/badge/Tr%C6%B0%E1%BB%9Dng-THPT%20Chuy%C3%AAn%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh-1D4ED8?style=for-the-badge&logo=googlescholar&logoColor=white)](#6-tác-giả--dự-án-nghiên-cứu--author--research-spotlight)
+
+![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript_5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js_%2F_R3F-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Physics Labs](https://img.shields.io/badge/14_Physics_Labs-3D_%2F_2D-C83000?style=flat-square)
+![Gemini AI](https://img.shields.io/badge/Gemini_AI-Socratic_Tutor-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![Public Repo](https://img.shields.io/badge/Visibility-Public_Open_Source-16A34A?style=flat-square)
+
+</div>
+
+> **Ngôn ngữ / Language:** [Tiếng Việt (Quick Links)](#-mục-lục-tiếng-việt) • [English (Quick Links)](#-english-table-of-contents) • [🏆 Tác Giả / Author](#6-tác-giả--dự-án-nghiên-cứu--author--research-spotlight) • [Hướng Dẫn Sử Dụng (`docs/USER_GUIDE.md`)](docs/USER_GUIDE.md) • [14 Phòng Thí Nghiệm (`docs/LAB_MODULES.md`)](docs/LAB_MODULES.md) • [Cài Đặt & Kiến Trúc (`docs/SETUP_AND_ARCHITECTURE.md`)](docs/SETUP_AND_ARCHITECTURE.md)
 
 ---
 
@@ -13,6 +29,7 @@
 - [3. Các Màn Hình Chính / Main Application Views](#3-các-màn-hình-chính--main-application-views)
 - [4. Tất Cả 14 Phòng Thí Nghiệm Vật Lý / All 14 Physics Lab Modules](#4-tất-cả-14-phòng-thí-nghiệm-vật-lý--all-14-physics-lab-modules)
 - [5. Tài Liệu Chi Tiết / Documentation Index](#5-tài-liệu-chi-tiết--documentation-index)
+- [6. Tác Giả & Dự Án Nghiên Cứu / Author & Research Spotlight](#6-tác-giả--dự-án-nghiên-cứu--author--research-spotlight)
 
 ## 📑 English Table of Contents
 
@@ -21,6 +38,7 @@
 - [3. Main Application Views (8 Views)](#3-các-màn-hình-chính--main-application-views)
 - [4. All 14 Physics Lab Modules](#4-tất-cả-14-phòng-thí-nghiệm-vật-lý--all-14-physics-lab-modules)
 - [5. Documentation Index](#5-tài-liệu-chi-tiết--documentation-index)
+- [6. Author & Research Spotlight](#6-tác-giả--dự-án-nghiên-cứu--author--research-spotlight)
 
 ---
 
@@ -248,3 +266,61 @@ Tất cả 14 mô-đun được truy cập trong màn hình **Mô phỏng (`Simu
 | [📖 `docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | Hướng dẫn sử dụng đầy đủ mọi màn hình chính, `Ctrl+K`, 10 phân hệ Second Brain, `EquipmentChest` 21 thiết bị & cấu hình `ApiKeyModal` (VI & EN). |
 | [🔬 `docs/LAB_MODULES.md`](docs/LAB_MODULES.md) | Chi tiết nguyên lý vật lý, công thức SGK, chế độ con và bảng điều khiển của toàn bộ 14 phòng thí nghiệm (VI & EN). |
 | [🏗️ `docs/SETUP_AND_ARCHITECTURE.md`](docs/SETUP_AND_ARCHITECTURE.md) | Kiến trúc Feature-Sliced Design (FSD), thiết lập `.env.example`, phân biệt `VITE_GEMINI_API_KEY` vs `GEMINI_API_KEY`, và các lệnh build/verify (VI & EN). |
+
+---
+
+## 6. Tác Giả & Dự Án Nghiên Cứu / Author & Research Spotlight
+
+<table>
+  <tr>
+    <td width="250" align="center" valign="top">
+      <br />
+      <img src="docs/assets/profile.jpg" width="220" alt="Phan Hoàng Đăng Khoa — 12 Lý, Trường THPT Chuyên Nguyễn Tất Thành" style="border-radius: 16px;" />
+      <br /><br />
+      <strong>PHAN HOÀNG ĐĂNG KHOA</strong><br />
+      <sub>🎓 Lớp <b>12 Lý</b> • Chuyên Vật Lý</sub><br />
+      <sub>🏫 <b>Trường THPT Chuyên Nguyễn Tất Thành</b></sub><br /><br />
+      <a href="https://github.com/phanhoangdangkhoa20042009-ctrl">
+        <img src="https://img.shields.io/badge/GitHub-phanhoangdangkhoa20042009--ctrl-263D5B?style=flat-square&logo=github" alt="GitHub Profile" />
+      </a>
+    </td>
+    <td valign="top">
+      <h3>🇻🇳 Giới Thiệu Tác Giả</h3>
+      <ul>
+        <li><b>Họ và tên:</b> Phan Hoàng Đăng Khoa</li>
+        <li><b>Lớp:</b> 12 Lý (Chuyên Vật Lý)</li>
+        <li><b>Đơn vị:</b> Trường THPT Chuyên Nguyễn Tất Thành</li>
+        <li><b>Vai trò:</b> Nhà sáng lập, Kiến trúc sư phần mềm &amp; Phát triển hệ thống mô phỏng Vật Lý</li>
+      </ul>
+      <blockquote>
+        <em>"Nơi những quy luật của vũ trụ không chỉ dừng lại ở các dòng công thức trên trang giấy, mà trở thành một hành trình trải nghiệm trực quan, sống động và đầy cảm hứng cho mọi học sinh yêu khoa học."</em>
+      </blockquote>
+      <p>
+        Xuất phát từ niềm đam mê sâu sắc với <b>Vật Lý học</b> và <b>Kỹ thuật phần mềm hiện đại</b>, <b>Physical Lab</b> được xây dựng với mong muốn xóa nhòa khoảng cách giữa lý thuyết hàn lâm và thực nghiệm trực quan trong chương trình Vật Lý Phổ thông (Lớp 10 – 11 – 12).
+      </p>
+      <h4>🚀 Dấu Ấn Nổi Bật Của Dự Án</h4>
+      <ul>
+        <li><b>14 Phòng Thí Nghiệm 3D/2D Chuẩn SGK:</b> Tích hợp bộ giải số học chính xác (<code>RK4</code>, <code>Verlet</code>, <code>MNA</code>), sai số &lt; 5% so với lý thuyết.</li>
+        <li><b>Hệ Sinh Thái Tri Thức Second Brain:</b> Kết hợp Đồ thị tri thức 3D, Flashcards lặp lại ngắt quãng và Trợ lý Gia sư AI Socratic (Gemini).</li>
+        <li><b>Ngôn Ngữ Thiết Kế Tactile 3D &amp; Tối Ưu 60FPS:</b> Chia tách module động (Code-Splitting), dọn dẹp tài nguyên WebGL bài bản và trải nghiệm mượt mà trên trình duyệt.</li>
+      </ul>
+      <hr />
+      <h3>🇬🇧 About the Author</h3>
+      <ul>
+        <li><b>Full Name:</b> Phan Hoàng Đăng Khoa</li>
+        <li><b>Class:</b> Grade 12 Physics (12 Lý — Physics Specialized Class)</li>
+        <li><b>School:</b> Nguyen Tat Thanh High School for the Gifted (<i>Trường THPT Chuyên Nguyễn Tất Thành</i>)</li>
+        <li><b>Role:</b> Creator, Software Architect &amp; Physics Simulation Developer</li>
+      </ul>
+      <p>
+        Born from a deep passion for <b>Physics</b> and <b>Interactive Graphics Engineering</b>, <b>Physical Lab</b> transforms abstract textbook formulas into tangible 60FPS 3D/2D simulations, pairing textbook-grade numerical solvers with a personal 3D Second Brain and Socratic AI mentorship.
+      </p>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+  <br />
+  <b>⭐ Nếu bạn thấy dự án hữu ích, hãy tặng một ngôi sao (Star) để ủng hộ tác giả! ⭐</b><br />
+  <sub>Made with passion for Physics &amp; Science by <b>Phan Hoàng Đăng Khoa (12 Lý — THPT Chuyên Nguyễn Tất Thành)</b></sub>
+</div>

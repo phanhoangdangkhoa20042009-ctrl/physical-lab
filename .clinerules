@@ -1,0 +1,589 @@
+# PHYSICAL LAB — LEAN ENGINEERING AGENT RULESET
+# Generated: 2026-05-20 | Version: V10 FINAL (Mandatory Onboarding + Task Brief — §13 + §14)
+# Stack detected from: package.json, tsconfig.json, src/core/, src/modules/
+#
+# ⚠️ MANDATORY FIRST STEP — MỌI AI PHẢI ĐỌC THEO THỨ TỰ (xem §13 + §14):
+#   BƯỚC 0: Đọc `.agent/workflows/onboarding_checklist.md` — nhanh, đủ, không bỏ qua
+#   Sau đó: Đọc các file trong checklist đó theo thứ tự
+#   Muốn viết plan: PHẢI đọc `.agent/workflows/how_to_write_plan.md` trước
+#   KHÔNG bắt đầu code nếu chưa đọc đủ → xem §13 để biết hậu quả
+
+---
+
+## 1. CORE EXECUTION PRINCIPLES
+
+**LUẬT TỐI THƯỢNG: Plan-First > Code-First**
+
+```
+NHẬN REQUEST
+  → ĐỌC: .clinerules + BUG_REGISTRY + file liên quan
+  → GREP: tìm existing solution trước khi viết mới
+  → PLAN: Diagnosis Report (file|line|cause|risk)
+  → CONFIRM: hỏi hoặc user nói "làm luôn"
+  → TODO: cập nhật .agent/current-task.md
+  → EXECUTE: sửa đúng scope, 1 file → verify → tiếp
+  → VERIFY: npx tsc --noEmit → 0 errors
+  → REGISTRY: ghi BUG_REGISTRY + §12 nếu có lesson mới
+  → REPORT: ✅ Đã làm | ❌ Chưa làm | → Bước tiếp
+```
+
+**Khi bắt đầu mỗi session — ĐỌC THEO THỨ TỰ NÀY:**
+1. `.clinerules` (file này)
+2. `docs/BUG_REGISTRY.md`
+3. `.agent/current-task.md`
+4. File liên quan trực tiếp đến task
+
+---
+
+## 2. TECH STACK (Detected from package.json)
+
+### Core Technologies
+- **Language:** TypeScript ~5.8.2 (`target: ES2022`, `noEmit: true`)
+- **Framework:** React 18.3.1 + Vite 6.x
+- **3D Rendering:** `@react-three/fiber@8.16.2` (R3F) + `@react-three/drei@9.105.6`
+- **Physics Engine:** `@react-three/rapier@2.2.0`
+- **State Management:** `zustand@5.0.10`
+- **Math/3D Utils:** `maath@0.10.8`, `three@0.164.1`
+- **UI:** `@radix-ui/react-*`, `lucide-react@0.344.0`, `framer-motion@11.0.8`
+- **AI Integration:** `@google/generative-ai@0.24.1`
+- **Path Alias:** `@/` maps to project root (tsconfig paths)
+
+### Build Commands
+```bash
+# Development (bắt đầu luôn với cái này)
+npm run dev                         # Vite dev server
+
+# Type Check (PHẢI chạy sau MỌI thay đổi)
+npx tsc --noEmit                    # ~3-5 seconds — check toàn project
+
+# Build (chỉ khi cần verify production bundle)
+npm run build                       # Vite production build — ASK FIRST
+
+# Lint (chạy khi có unused imports warning)
+npm run lint                        # ESLint với max-warnings 0
+```
+
+### DO NOT USE (Enforced by BUG_REGISTRY):
+- ❌ `scene.traverse()` + `.dispose()` trong R3F → BUG-018 (phá Drei cache)
+- ❌ `useState` trong 60FPS render loops → BUG-012 (stale closure)
+- ❌ `document.getElementById` trong React → BUG-016 (dùng `useRef`)
+- ❌ `node -e "..."` với complex scripts trên PowerShell → BUG-005
+- ❌ `Move-Item` để merge directory → BUG-004
+- ❌ TypeScript `any` không giải thích → BUG-007 (dùng `unknown` + type guard)
+- ❌ `// @ts-ignore` không có comment giải thích nguyên nhân
+- ❌ geometry args âm trong Three.js → BUG-017 (luôn clamp với `Math.max`)
+- ❌ Relative imports trong `src/core/` → BUG-007, BUG-008 (dùng `@/` alias)
+
+---
+
+## 3. PROJECT STRUCTURE (FSD Architecture)
+
+```
+src/
+├── app/                    ← Entry, routing, providers (không có business logic)
+│   ├── App.tsx
+│   └── providers/
+│       └── context/
+│           └── ThemeContext.tsx   ← Import: @/src/app/providers/context/ThemeContext
+│
+├── core/                   ← Shared infrastructure (không có UI components)
+│   ├── hooks/
+│   │   └── useWebGLCleanup.ts    ← WebGL memory management
+│   ├── store/
+│   │   ├── mechanicsStore.ts     ← Zustand store pattern (xem §5)
+│   │   ├── faradayStore.ts
+│   │   └── ...Store.ts
+│   ├── lib/                ← Pure utilities (no React, no side effects)
+│   ├── services/           ← External APIs (Firebase, Gemini AI)
+│   └── utils/
+│
+├── components/             ← Shared UI components (reusable)
+│   └── wave/
+│       └── RippleTank3D.tsx
+│
+├── modules/                ← Lab modules (isolated feature slices)
+│   ├── lab-mechanics/
+│   │   ├── MechanicsBuilder.tsx  ← Main controller/shell (~110 lines target)
+│   │   ├── PendulumLab.tsx
+│   │   ├── AirTrackLab.tsx
+│   │   ├── ArchimedesLab.tsx
+│   │   ├── experiments/         ← Lab-specific experiment configs
+│   │   └── ui/                  ← Lab-specific UI components
+│   ├── lab-electromagnetism/
+│   │   └── FaradayScene3D.tsx
+│   ├── lab-capacitor/
+│   ├── lab-circuit/
+│   ├── lab-optics/
+│   ├── lab-solar/
+│   ├── lab-thermodynamics/
+│   └── lab-wave/
+│
+├── domain/                 ← Types, Constants, Data (NO React, NO side effects)
+├── shaders/                ← GLSL shaders
+└── workers/                ← Web Workers
+```
+
+**Import Rules:**
+- `src/core/` → dùng `@/src/core/...` (KHÔNG relative)
+- `src/components/` → dùng `@/src/components/...`
+- Trong cùng module → relative ok: `./ui/LabToolbar`
+- `ThemeContext` → `@/src/app/providers/context/ThemeContext` (BUG-008)
+
+---
+
+## 4. CODE STYLE (Detected from codebase)
+
+### Naming
+- **Components:** PascalCase (`MechanicsBuilder`, `FaradayScene3D`)
+- **Hooks:** camelCase + `use` prefix (`useWebGLCleanup`, `useMechanicsStore`)
+- **Stores:** camelCase + `Store` suffix (`mechanicsStore.ts`, `faradayStore.ts`)
+- **Constants:** UPPER_SNAKE_CASE (`POLE_X = 1.4`)
+- **Types/Interfaces:** PascalCase (`MechEntity`, `MechConnection`)
+
+### Formatting
+- 2-space indent (TSX/TS), 4-space indent (hooks seen in useWebGLCleanup.ts)
+- Double quotes cho JSX attributes, single quotes cho TS strings
+- Semicolons required
+- No trailing spaces
+
+### Function Style
+```typescript
+// ✅ Arrow functions for components
+export const MechanicsBuilder: React.FC = () => { ... }
+
+// ✅ Named function for complex helpers
+const disposeMaterial = (material: THREE.Material | any) => { ... }
+
+// ✅ Explicit return types on public functions
+export const useWebGLCleanup = (): void => { ... }
+
+// ❌ Avoid: implicit any
+const disposeMaterial = (material) => { ... }
+```
+
+---
+
+## 5. STATE MANAGEMENT PATTERNS (Zustand)
+
+### Store Pattern (from mechanicsStore.ts)
+```typescript
+// ✅ Pattern chuẩn
+import { create } from 'zustand';
+
+interface LabState {
+  // State fields
+  mode: 'build' | 'play';
+  entities: Record<string, Entity>;
+  
+  // Actions (co-located với state)
+  setMode: (mode: 'build' | 'play') => void;
+  addEntity: (...) => string;
+  reset: () => void;        // ← BẮT BUỘC có reset()
+}
+
+export const useLabStore = create<LabState>((set, get) => ({
+  mode: 'build',
+  entities: {},
+  
+  setMode: (mode) => set({ mode }),
+  
+  reset: () => set({
+    mode: 'build',
+    entities: {},
+  }),
+}));
+```
+
+### 60FPS Render Loop (KHÔNG dùng useState)
+```typescript
+// ✅ Dùng getState() trong useFrame — tránh stale closure (BUG-012)
+useFrame(() => {
+  const { mode, entities } = useMechanicsStore.getState();
+  if (mode !== 'play') return;
+  // ... physics update
+});
+
+// ❌ Sai — useState trong RAF gây stale closure
+const [mode] = useState(store.mode); // ← stale sau re-render
+useFrame(() => {
+  if (mode !== 'play') return; // ← đọc giá trị cũ
+});
+```
+
+### DOM Mutations trong React
+```typescript
+// ✅ Dùng useRef (BUG-016)
+const timerDisplayRef = useRef<HTMLSpanElement>(null);
+// ... trong RAF:
+if (timerDisplayRef.current) timerDisplayRef.current.innerText = `${t.toFixed(3)}s`;
+
+// ❌ KHÔNG dùng document.getElementById (BUG-016)
+document.getElementById('timer-display').innerText = '...'; // global = bug magnet
+```
+
+---
+
+## 6. R3F / THREE.JS ARCHITECTURE LAWS
+
+### Canvas Structure (Mandatory)
+```tsx
+// ✅ Pattern bắt buộc cho Lab modules với Physics
+<Canvas>
+  <Suspense fallback={null}>
+    <WebGLGarbageCollector />   {/* ← từ useWebGLCleanup.ts */}
+    <Physics>
+      <SceneObjects />
+    </Physics>
+    <OrbitControls />
+    <Environment />
+  </Suspense>
+</Canvas>
+```
+
+### WebGL Cleanup (BUG-018 — CRITICAL)
+```typescript
+// ✅ Cách đúng (useWebGLCleanup.ts L16-27)
+return () => {
+  if (gl?.renderLists) gl.renderLists.dispose();
+  if (gl) {
+    gl.dispose();
+    if (typeof gl.forceContextLoss === 'function') gl.forceContextLoss();
+  }
+};
+
+// ❌ NGUY HIỂM — phá Drei Shared Geometry Cache (BUG-018)
+scene.traverse((obj) => {
+  if (obj.geometry) obj.geometry.dispose(); // ← BAN: phá cache toàn app
+  if (obj.material) obj.material.dispose();
+});
+```
+
+### Geometry Validation (BUG-017)
+```typescript
+// ✅ Clamp mọi giá trị geometry trước khi dùng
+const wireLength = Math.max(0.01, computedLength);
+if (wireLength <= 0.01) return null;
+<Cylinder args={[0.01, 0.01, wireLength, 8]} />
+
+// ❌ Three.js không báo lỗi với giá trị âm nhưng render sai
+<Cylinder args={[0.01, 0.01, -0.5, 8]} />
+```
+
+### Field Lines / Physics Visualization (BUG-019)
+```typescript
+// ✅ Field lines PHẢI anchor tại tọa độ vật lý thực
+const POLE_X = 1.4; // khớp với vị trí geometry của magnet
+// x chạy từ -poleX đến +poleX qua Lerp + sine
+const x = lerp(-POLE_X, POLE_X, t);
+const r = Math.sin(t * Math.PI) * loopHeight;
+
+// ❌ Ellipse tổng quát không anchor vào poles (BUG-019)
+const x = amplitude * Math.sin(t); // không biết poles ở đâu
+```
+
+---
+
+## 7. PHYSICS ACCURACY REQUIREMENTS
+
+Dự án này phục vụ **giáo dục vật lý phổ thông Việt Nam**.
+Mọi hằng số và công thức PHẢI chính xác theo SGK:
+
+```typescript
+// Hằng số vật lý chuẩn
+const G = 9.81;          // m/s² — gia tốc trọng trường
+const MU_0 = 4e-7 * Math.PI;  // H/m — độ từ thẩm chân không
+
+// Công thức kiểm tra (luôn verify bằng calculator trước khi commit):
+// Con lắc đơn: T = 2π√(L/g)
+// Định luật Ohm: U = IR
+// Lực Lorentz: F = qvB sin(α)
+```
+
+**Khi thay đổi bất kỳ công thức vật lý nào:**
+1. Tra cứu SGK Vật lý / Wikipedia (tiếng Việt)
+2. Verify bằng calculator với giá trị biên
+3. Ghi comment: `// Nguồn: SGK VL12 trang X`
+
+---
+
+## 8. WORKFLOW — 6 BƯỚC BẮT BUỘC
+
+> Xem chi tiết: `.agent/workflows/agent_working_protocol.md`
+
+### Bước 1: Search Before Write
+```bash
+grep -r "tên_function" src/ --include="*.ts" --include="*.tsx"
+# Tìm built-in API trong node_modules/@types/three trước khi implement workaround
+```
+
+### Bước 2: Diagnosis Report Format
+```markdown
+## 📋 DIAGNOSIS REPORT — [Tên]
+| # | File | Line | Root Cause | Severity |
+|---|------|------|------------|----------|
+| 1 | `src/...` | L42 | Mô tả chính xác | 🔴/🟡/🟢 |
+
+| Task | File | Thay đổi | Risk | Verify |
+|------|------|----------|------|--------|
+| T1 | `file.ts` | Xóa L16-34, thay bằng... | Low | tsc |
+
+→ Tôi có thể tiến hành không?
+```
+
+### Bước 3: Execute (One File → Verify → Next)
+- Sửa 1 file → `npx tsc --noEmit` → sửa file tiếp
+- KHÔNG sửa 5 file rồi mới verify
+- Đọc TOÀN BỘ file trước khi sửa
+
+### Bước 4: Verify Hierarchy
+```
+1. npx tsc --noEmit           ← LUÔN LUÔN
+2. npm run build               ← khi thay đổi nhiều
+3. npm run lint                ← khi có import changes
+4. Browser visual check        ← chỉ khi user yêu cầu
+```
+
+### Bước 5: Error Recovery
+- tsc fail → đọc TOÀN BỘ output → fix theo thứ tự: import → type → logic
+- Fix X → bug mới Y → test 2 hypothesis → fail 3 lần → DỪNG, rollback, báo user
+
+### Bước 6: Report Format
+```
+✅ Đã làm: [danh sách cụ thể]
+❌ Chưa làm: [nếu có + lý do]
+⚠️ Lưu ý: [risk, side effects]
+→ Bước tiếp: [cụ thể, actionable]
+```
+
+---
+
+## 9. SAFETY & PERMISSIONS
+
+| Action | Permission |
+|--------|-----------|
+| Đọc bất kỳ file nào | ✅ Luôn OK |
+| Sửa file trong `src/modules/` | ✅ OK sau khi có plan |
+| Sửa file trong `src/core/` | ✅ OK — HIGH RISK, cần plan rõ ràng |
+| Sửa `.clinerules` | ✅ Chỉ khi thêm lesson mới (§12) |
+| Sửa `docs/BUG_REGISTRY.md` | ✅ Chỉ khi THÊM entry mới, KHÔNG XÓA |
+| Xóa file | ❌ Phải hỏi user |
+| Chạy `npm run build` | ⚠️ Hỏi trước (chậm ~2 phút) |
+| Dùng `browser_subagent` | ⚠️ Chỉ khi user yêu cầu tường minh |
+| Cài thêm npm package | ❌ Phải hỏi user |
+| Thay đổi `package.json` | ❌ Phải hỏi user |
+
+---
+
+## 10. MANDATORY COMMUNICATION PROTOCOL
+
+> **Rule CỨNG:** KHÔNG BAO GIỜ gọi bất kỳ tool sửa file nào (write_to_file, replace_file_content, multi_replace_file_content) mà không có Diagnosis Report được user approve bằng "có" / "ok" / "làm đi".
+
+### ⛔ HARD GATE — Luật tuyệt đối
+
+```
+PLAN (message 1)  →  "→ Tôi có thể tiến hành không?"  →  DỪNG
+                                                               ↓
+                                                        Chờ user reply
+                                                               ↓
+EXECUTE (message 2 — CHỈ khi đã có approve)
+```
+
+**Không có approve = không có tool call nào chạm vào source code.**
+
+### ✅ AI phải nói gì trước khi execute:
+
+```markdown
+## 📋 DIAGNOSIS REPORT — [Tên task]
+
+| # | File | Line | Root Cause | Severity |
+|---|------|------|------------|----------|
+| 1 | `src/...` | L42 | [mô tả chính xác] | 🔴/🟡/🟢 |
+
+| Task | File | Thay đổi | Risk | Verify |
+|------|------|----------|------|--------|
+| T1 | `file.ts` | [mô tả cụ thể] | Low | tsc |
+
+→ Tôi có thể tiến hành không?
+```
+*(Sau đây AI im lặng, không làm gì thêm)*
+
+### Anti-Patterns — Tuyệt Đối Không Được
+
+| ❌ Anti-pattern | ✅ Thay bằng |
+|---|---|
+| Viết plan rồi gọi `write_to_file` ngay cùng message | Plan → hỏi xác nhận → DỪNG → chờ user |
+| Plan + "Tôi sẽ bắt đầu ngay..." + execute trong 1 lần | Plan kết thúc bằng "→ Tôi có thể tiến hành không?" |
+| Sửa code sau 1 bước plan chưa rõ | Phải có bảng file\|line\|cause\|risk đầy đủ |
+| Không hỏi vì "request ngắn = làm luôn" | Mọi request sửa code đều phải có plan trước |
+| Viết code mới không grep trước | `grep_search` → tìm existing → mới viết |
+| Đọc 50 dòng rồi sửa file 400 dòng | Đọc toàn bộ file trước |
+| Fix 5 file cùng lúc không plan | 1 file → verify → tiếp theo |
+| `browser_subagent` không cần thiết | tsc → lint → CUỐI CÙNG mới browser |
+| Báo "xong" mà không chạy tsc | Luôn tsc trước khi báo done |
+| Tiếp tục patch sau 3 lần fail | Rollback + báo cáo user |
+| `scene.traverse + dispose()` | `gl.dispose()` (KHÔNG forceContextLoss khi navigate) |
+| `useState` trong `useFrame()` | `useStore.getState()` hoặc `useRef` |
+| `document.getElementById` | `useRef<HTMLElement>(null)` |
+| Relative imports trong `src/core/` | `@/src/core/...` alias |
+| Geometry args không validate | `Math.max(0.01, value)` trước khi dùng |
+| **⛔ Viết plan MÀ CHƯA đọc §13 onboarding files** | **Bắt buộc đọc đủ 7 file trong §13 trước** |
+| **⛔ Viết plan dựa vào trí nhớ session trước** | **Luôn view_file + grep_search lại code thực tế** |
+| **⛔ Plan không có evidence (file path + line number)** | **Mọi kết luận phải có file:line chứng minh** |
+
+---
+
+## 11. TASK WORKFLOW (Session Management)
+
+### current-task.md — Cập Nhật Mỗi Session
+```markdown
+# Current Task — [Tên ngắn]
+**Ngày:** YYYY-MM-DD | **Session:** N
+**Yêu cầu:** [nguyên văn từ user]
+
+## TODO:
+- [ ] T1: Đọc .clinerules + BUG_REGISTRY
+- [ ] T2: [task cụ thể] — `file.tsx` L42
+- [ ] T3: npx tsc --noEmit
+- [ ] T4: Ghi BUG_REGISTRY nếu có bug mới
+
+## ✅ DONE: (tick khi xong)
+## ⚠️ BLOCKED: (lý do cụ thể)
+```
+
+### Quy Trình Viết Prompt Tốt
+> Xem: `.agent/prompts/prompting-techniques.md`
+
+Feature: `Context → Requirements → Constraints → Done When`
+Bug: `Observation → Expected → Context → Question`
+Review: `Security | Performance | Error Handling | Compliance`
+
+---
+
+## 12. LESSONS LEARNED REGISTRY
+
+| Ngày | Bài học | Source | Rule |
+|------|---------|--------|------|
+| 2026-05-18 | Trước khi Move file, phải có migration script sẵn | BUG-003 | §3 |
+| 2026-05-18 | `Move-Item` Windows không merge dir → dùng Copy+Delete | BUG-004 | §9 |
+| 2026-05-18 | `node -e "..."` complex script trên PowerShell → viết ra file | BUG-005 | §9 |
+| 2026-05-18 | Hooks trong `src/core/` PHẢI dùng `@/` alias | BUG-007 | §3 |
+| 2026-05-18 | ThemeContext path: `@/src/app/providers/context/ThemeContext` | BUG-008 | §3 |
+| 2026-05-18 | `useState` trong RAF loop → stale closure → dùng `getState()` | BUG-012 | §5 |
+| 2026-05-18 | `document.getElementById` → dùng `useRef` + prop drilling | BUG-016 | §5 |
+| 2026-05-18 | Geometry args âm không báo lỗi → `Math.max(0.01, value)` | BUG-017 | §6 |
+| 2026-05-19 | `scene.traverse + dispose()` phá Drei cache toàn app | BUG-018 | §6 |
+| 2026-05-19 | Field lines phải anchor tại tọa độ vật lý của poles | BUG-019 | §6, §7 |
+| 2026-05-19 | Agent PHẢI báo plan trước khi sửa bất kỳ dòng code | BUG-020 | §10 |
+| 2026-05-19 | Grep trước khi viết — tìm built-in API trước khi implement | §13 rule | §8 |
+| 2026-05-19 | Fix fail 3 lần → rollback, không tiếp tục patch | best-practices | §8 |
+| 2026-05-19 | `cursor: none` global + JS crash = user trapped | BUG-002 | §9 |
+| 2026-05-19 | Web Workers tạo ở module-level = global leak, không cleanup được | BUG-021 | §6 |
+| 2026-05-19 | R3F `<mesh>` chỉ được có 1 geometry child — duplicate silent override | BUG-022 | §6 |
+| 2026-05-19 | ThreeEvent handlers: luôn dùng `ThreeEvent<PointerEvent>`, không `any` | BUG-023 | §4 |
+| 2026-05-20 | `gl.forceContextLoss()` = kill context vĩnh viễn — chỉ dùng khi app tắt | BUG-025 | §6 |
+| 2026-05-20 | `gl.dispose()` ≠ `gl.forceContextLoss()` — dispose memory, forceContextLoss giết context | BUG-025 | §6 |
+| 2026-05-20 | AI phải phân loại task (9 loại) TRƯỚC khi chọn template plan | BUG-020 V9 | §10 |
+| 2026-05-20 | Thermostat logic bỏ trống trong useGasPhysics → hạt không phản ứng với T | BUG-026 | §7 |
+| 2026-05-20 | UI GasLab2D dùng background đặc thay Glassmorphism → sai Stitch Design | BUG-027 | §4 |
+| 2026-05-20 | AI viết plan sơ sài vì không đọc file hướng dẫn — phải có §13 bắt buộc | BUG-028 quy trình | §13 |
+
+---
+
+## 13. MANDATORY ONBOARDING BEFORE PLAN (⛔ RULE MỚI — HARD ENFORCEMENT V10)
+
+> **RULE TUYỆT ĐỐI:** AI BẮT BUỘC đọc ĐỦ 7 FILE bên dưới TRƯỚC KHI viết bất kỳ plan, diagnosis report, hoặc implementation plan nào.
+> **VI PHẠM = Plan bị từ chối tự động. Phải làm lại từ đầu.**
+
+### 📚 7 FILE BẮT BUỘC ĐỌC THEO THỨ TỰ:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  BƯỚC 0 — TRƯỚC KHI VIẾT BẤT KỲ PLAN NÀO (KHÔNG ĐƯỢC BỎ QUA)             │
+├───┬──────────────────────────────────────────────────────────┬──────────────┤
+│ # │ File                                                     │ Mục đích     │
+├───┼──────────────────────────────────────────────────────────┼──────────────┤
+│ 1 │ `.clinerules` (file này)                                 │ Luật cốt lõi│
+│ 2 │ `docs/BUG_REGISTRY.md`                                   │ Tránh re-fix │
+│ 3 │ `.agent/current-task.md`                                 │ Context hiện│
+│ 4 │ `.agent/workflows/agent_working_protocol.md`             │ Quy trình   │
+│ 5 │ `.agent/workflows/write_implementation_prompt.md`        │ Chuẩn plan  │
+│ 6 │ `.agent/skills/task-report-templates/SKILL.md`           │ Templates   │
+│ 7 │ MỌI FILE CODE liên quan trực tiếp đến task              │ Evidence    │
+└───┴──────────────────────────────────────────────────────────┴──────────────┘
+```
+
+### ✅ CHECKLIST TỰ KIỂM TRA (AI phải hoàn thành trước khi viết plan):
+
+```
+[ ] 1. Đã view_file .clinerules TRONG SESSION này chưa? → Nếu CHƯA → ĐỌC NGAY
+[ ] 2. Đã view_file docs/BUG_REGISTRY.md chưa?          → Nếu CHƯA → ĐỌC NGAY
+[ ] 3. Đã view_file .agent/current-task.md chưa?        → Nếu CHƯA → ĐỌC NGAY
+[ ] 4. Đã view_file agent_working_protocol.md chưa?     → Nếu CHƯA → ĐỌC NGAY
+[ ] 5. Đã view_file write_implementation_prompt.md?     → Nếu CHƯA → ĐỌC NGAY
+[ ] 6. Đã view_file task-report-templates/SKILL.md?     → Nếu CHƯA → ĐỌC NGAY
+[ ] 7. Đã view_file + grep_search các file CODE liên quan? → Nếu CHƯA → LÀM NGAY
+
+NẾU BẤT KỲ ITEM NÀO CHƯA XONG → KHÔNG ĐƯỢC VIẾT PLAN
+```
+
+### 📋 PLAN CHỈ HỢP LỆ KHI CÓ ĐỦ:
+
+```markdown
+## EVIDENCE THU THẬP
+- [ ] Đã đọc .clinerules V10 — ghi nhận: [key rules áp dụng]
+- [ ] Đã đọc BUG_REGISTRY.md — không re-fix: [danh sách bug liên quan]
+- [ ] Đã đọc current-task.md — context session: [tóm tắt]
+- [ ] Đã đọc agent_working_protocol.md V3
+- [ ] Đã đọc write_implementation_prompt.md
+- [ ] Đã đọc task-report-templates/SKILL.md
+- [ ] Đã view_file + grep_search: [danh sách file đã đọc + line numbers]
+
+## CHẨN ĐOÁN (Có file:line evidence)
+| # | File | Line | Root Cause | Evidence | Severity |
+```
+
+### ⛔ DẤU HIỆU PLAN KHÔNG HỢP LỆ (User có quyền từ chối):
+1. Plan không có file path + line number cụ thể
+2. Plan viết "dự kiến" mà không có evidence từ code
+3. Plan thiếu Dependency Graph
+4. Plan thiếu Risk Matrix + Rollback strategy
+5. Plan thiếu Verify Plan (test cases cụ thể)
+6. AI không thể chứng minh đã đọc 7 file trên
+7. Root Cause viết chung chung, không cite dòng code cụ thể
+
+---
+
+## 14. TASK BRIEF — HỮU BUỘC KÈM THEO MỌI PLAN (V10 FINAL)
+
+> **RULE:** Mọi Implementation Plan PHẢI có Task Brief chi tiết cho TỪNG task.
+> **Xem chi tiết:** `.agent/workflows/how_to_write_plan.md` — Bước 2
+
+### Tại sao bắt buộc?
+
+| Không có Task Brief | Có Task Brief |
+|---|---|
+| AI phải re-research mỗi lần thực thi | AI đọc Brief → làm ngay, không hỏi |
+| Tốn 60–80% token cho "context recovery" | Giảm 60–80% token khi execute |
+| User không kiểm soát được từng bước | User approve/từ chối từng task |
+| Session handoff mất context | AI mới đọc Brief → làm tiếp được |
+
+### 6 thành phần BẮT BUỘC của mỗi Task Brief:
+
+```
+1. Header: Loại + Skill + File + Dòng + Estimate + Risk + Dependency
+2. Mô tả kỹ thuật: file:line, không chung chung
+3. Step-by-step: Đọc trước → Thực hiện → Verify ngay
+4. Code Diff: BEFORE (exact) + AFTER (exact) + Lý do
+5. Chú ý: Anti-patterns (cite BUG-ID), side effects, dependencies
+6. DoD: tsc + grep + browser test + regression
+7. Rollback: lệnh cụ thể để revert nếu thất bại > 2 lần
+```
+
+### Ví dụ Task Brief HỢP LỆ vs KHÔNG HỢP LỆ:
+
+| ❌ KHÔNG HỢP LỆ | ✅ HỢP LỆ |
+|---|---|
+| "Fix JSX OpticsLab" | "Thêm `</div>` sau L509, trước Bottom Dock L512" |
+| "Sửa lại UI cho đẹp" | "Đổi className tại L42 từ `bg-gray-800` → `backdrop-blur-md bg-black/40`" |
+| Risk: High (không giải thích) | Risk: High — xóa folder ảnh hưởng 2 import trong SimulationsView |
+| DoD: "Kiểm tra xem ổn không" | DoD: `npx tsc` → 0, `grep lab-mechanics src/` → 0, OpticsLab load OK |

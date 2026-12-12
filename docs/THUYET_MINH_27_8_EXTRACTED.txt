@@ -1,0 +1,452 @@
+﻿
+
+
+
+BÁO CÁO THUYẾT MINH ĐỀ TÀI
+
+1. Tên đề tài: https://physical-lab-phanhoangdangkhoa.web.app/
+
+PHYSICAL_LAB_PHÒNG THÍ NGHIỆM VẬT LÍ ẢO
+
+2. Lĩnh vực dự thi:
+
+Phần mềm tin học.
+
+3. Tên tác giả và đồng tác giả:
+
+Phan Hoàng Đăng Khoa
+
+4. Địa chỉ lớp, trường:
+
+Phụ lục 2
+
+Lớp 11 Lý, Trường THPT chuyên Nguyễn Tất Thành, tỉnh Quảng Ngãi.
+
+5. Ý tưởng thực hiện đề tài:
+
+• Từ đâu tác giả nghĩ đến việc thực hiện mô hình, sản phẩm: Xuất phát từ hoạt động trải nghiệm thực tế tại Ngày hội STEM (Science, Technology, Engineering, and Mathematics) của nhà trường, em đã nhận thấy niềm đam mê khám phá khoa học cực kỳ lớn của các bạn học sinh đối với các mô hình trực quan. Tuy nhiên, trong chương trình học chính khóa, việc tiếp thu môn Vật lý vẫn còn gặp nhiều rào cản do tính chất trừu tượng của các công thức và định luật. Từ đó, em đã ấp ủ ý tưởng xây dựng &quot;Physical Lab – một phòng thí nghiệm Vật lý ảo đa chiều (hỗ trợ cả môi trường tương tác 2D và 3D), tích hợp Trí tuệ Nhân tạo (AI) hỗ trợ cá nhân hóa học tập, giúp học sinh chủ động trải nghiệm, quan sát và thấu hiểu thế giới Vật lý một cách trực quan sinh động nhất.
+
+• Thông tin về các mô hình, sản phẩm đã biết, đã có tương tự với sản phẩm dự thi: Hiện nay, trên thế giới và tại Việt Nam đã có một số công cụ hỗ trợ mô phỏng thí nghiệm học tập:
+
+PhET Interactive Simulations (Đại học Colorado Boulder): Trang web mô phỏng thí nghiệm trực quan lâu đời và phổ biến nhất hiện nay.
+
+Các phần mềm mô phỏng thương mại (như Crocodile Physics): Phần mềm cài đặt trên máy tính hỗ trợ thiết kế mạch điện và các thí nghiệm cơ học.
+
+Các video thí nghiệm thực tế trên Youtube hoặc các phần mềm trình chiếu tĩnh: Được sử dụng làm tư liệu tham khảo trong các bài giảng điện tử của giáo viên.
+
+• Các hạn chế, thiếu sót để làm rõ các vấn đề sáng tạo mà tác giả đã giải quyết: Qua nghiên cứu và trải nghiệm thực tế, em nhận thấy các giải pháp trên còn tồn tại nhiều điểm hạn chế lớn như sau:
+
+Đối với PhET: Mặc dù rất đồ sộ nhưng PhET được phát triển từ lâu, đa số các mô phỏng chạy trên nền tảng 2D phẳng đơn giản, giao diện chưa bắt mắt và chưa theo kịp xu hướng đồ họa hiện đại. Một số thuật toán mô phỏng chuyển động chưa đạt độ chính xác cao đối với các hệ phi tuyến phức tạp. Đặc biệt, PhET hoàn toàn thiếu sự tương tác thông minh, không có hệ thống hướng dẫn hay phản hồi số liệu thời gian thực (telemetry) chi tiết cho học sinh mà chỉ đơn thuần là các mô hình tĩnh để thay đổi tham số.
+
+Đối với các phần mềm thương mại đắt tiền: Thường yêu cầu bản quyền với giá thành rất cao, khó cài đặt và đòi hỏi cấu hình máy tính mạnh. Điều này tạo ra rào cản tiếp cận cực kỳ lớn đối với phần lớn học sinh phổ thông, đặc biệt là các bạn học sinh ở vùng cao, vùng sâu vùng xa, nơi điều kiện cơ sở vật chất còn nhiều thiếu thốn.
+
+Hạn chế tại phòng thí nghiệm trường học: Hầu hết các trường THPT hiện nay đều gặp khó khăn về thiết bị thí nghiệm: dụng cụ bị hỏng hóc theo thời gian, thiếu thốn số lượng khiến học sinh ít khi được trực tiếp thực hành mà chủ yếu chỉ được xem giáo viên làm mẫu một lần. Có những thí nghiệm phản trực quan hoặc diễn ra quá nhanh (như va chạm đàn hồi) hoặc nguy hiểm (như thí nghiệm đoản mạch điện, nhiệt động lực học áp suất cao) hoàn toàn không thể thực hiện trực tiếp trong lớp học vì không đảm bảo an toàn.
+
+Nguy cơ mất an toàn khi tự thực hành tại nhà: Khi học sinh muốn tự mình tìm hiểu và làm thí nghiệm tại nhà, nếu thiếu sự giám sát chặt chẽ của giáo viên sẽ dễ dẫn đến nguy cơ mất an toàn (chập cháy điện, vỡ dụng cụ thủy tinh, cháy nổ nhiệt).
+
+Thiếu sự liên kết tri thức: Học sinh sau khi làm thí nghiệm xong thường không hệ thống hóa được kiến thức đã học với lý thuyết trong sách giáo khoa, dẫn đến việc học thực hành bị tách rời khỏi lý thuyết kiểm tra.
+
+=&gt; Giải pháp sáng tạo của Physical Lab: Em quyết định xây dựng giải pháp Physical Lab một nền tảng phòng thí nghiệm ảo tương tác 2D và 3D chạy trực tiếp trên trình duyệt web (không cần cài đặt), hoàn toàn miễn phí, tích hợp Trí tuệ Nhân tạo làm gia sư đồng hành và hệ thống quản lý tri thức cá nhân (Second Brain) nhằm mang lại những tiết học sinh động, thú vị, xóa bỏ sự nhàm chán của những giờ học lý thuyết suông.
+
+6. Tính mới, tính sáng tạo:
+
+Sản phẩm Physical Lab mang lại những cải tiến vượt bậc và những điểm mới sáng tạo mang tính đột phá so với các công cụ thí nghiệm ảo truyền thống:
+
+Không gian tương tác 3D chân thực bằng WebGL: Thay vì các hình ảnh 2D phẳng, sản phẩm ứng dụng công nghệ đồ họa 3D hiện đại (React Three Fiber và Three.js) kết hợp với công cụ vật lý thời gian thực (Rapier Physics). Học sinh có thể tự do xoay camera, thu phóng, thay đổi góc nhìn để quan sát cấu tạo chi tiết của thiết bị (ví dụ: ngắm đường sức từ 3D bao quanh nam châm cảm ứng, nhìn đa chiều chuyển động hỗn loạn của hạt khí lý tưởng trong bình piston).
+
+Gia sư ảo Al tích hợp trực tiếp (AI Virtual Tutor): Đây là điểm sáng tạo độc đáo nhất. Hệ thống tích hợp Trí tuệ nhân tạo (Gemini AI) hoạt động như một giáo viên phụ tá ảo. AI có khả năng tự động đọc và phân tích trạng thái thời gian thực của phòng thí nghiệm (ví dụ: các thông số điện áp hiện thời, nhiệt độ bình khí, hay chiều dài dây con lắc). Từ đó, AI đưa ra các câu hỏi gợi mở, giải thích cặn kẽ hiện tượng vật lý dựa trên các số liệu thực tế mà học sinh vừa thiết lập, giúp cá nhân hóa quá trình học tập.
+
+Hệ thống kết nối tri thức thông minh (Second Brain &amp; Roadmap): Sản phẩm xây dựng một &quot;Bộ não thứ hai&quot; (Second Brain) tích hợp bản đồ học tập (Roadmap) và sơ đồ tư duy (Knowledge Graph). Học sinh vừa có thể thực hành thí nghiệm, vừa ghi chép kiến thức, hệ thống hóa các định luật và công thức vật lý ngay trên cùng một giao diện. Các khái niệm lý thuyết được liên kết trực tiếp đến phòng lab tương ứng để thực hành ngay lập tức.
+
+Độ chính xác toán lý cao và bám sát Chương trình GDPT mới: Các mô phỏng sử dụng phương pháp tích phân số Runge-Kutta bậc 4 (RK4) để giải hệ phương trình vi phân (được kiểm định sai số dưới 5% so với lý thuyết). Mọi công thức, ký hiệu hiển thị trong telemetry đều được đối chiếu chính xác với sách giáo khoa Vật lý phổ thông Việt Nam (ví dụ: chu kỳ con lắc đơn  được tính dựa trên đơn vị đo độ dài thực tế mét thay vì đơn vị pixel màn hình).
+
+Công nghệ xử lý đa luồng (Web Workers) tối ưu hiệu năng: Đối với các thí nghiệm nặng về tính toán số như Bể sóng cơ học (Ripple Tank 3D), sản phẩm đã cô lập thuật toán tính truyền sóng sang một luồng xử lý riêng biệt dưới nền (Web Worker), giúp giữ vững tốc độ khung hình 60 FPS mượt mà cho giao diện chính, tránh hiện tượng giật lag làm gián đoạn trải nghiệm của học sinh.
+
+7. Mô tả cấu tạo mô hình sản phẩm:
+
+Vì đây là một sản phẩm phần mềm giáo dục số (Digital Educational Product), cấu tạo của sản phẩm được định hình bởi kiến trúc phần mềm và các công nghệ lập trình tiên tiến thay vì các vật liệu cơ lý thông thường.
+
+
+Đồ họa 3D và Vật lý: @react-three/fiber (đưa Three.js vào React) + @react-three/rapier (tính toán va chạm, trọng lực thời gian thực).
+
+
+Trí tuệ nhân tạo: @google/generative-ai (Gemini API cung cấp mô hình ngôn ngữ lớn để trả lời và gợi ý học sinh).
+
+
+Quản lý trạng thái: Zustand (lưu trữ và đồng bộ hóa tức thời dữ liệu thí nghiệm giữa UI điều khiển và khung cảnh 3D).
+
+
+Giao diện người dùng (UI): TailwindCSS kết hợp framer-motion cho các hiệu ứng chuyển động mượt mà, tạo cảm giác trực quan, hiện đại.
+
+
+Bảng 1: Bảng giá thành nguyên vật liệu phần mềm (Phát triển sản phẩm)
+
+
+STT
+
+
+Thành phần / Thư viện
+
+
+Mục đích sử dụng
+
+
+Đơn giá
+
+
+Thành tiền
+
+
+1
+
+
+React 18, Vite, TypeScript
+
+
+Framework xây dựng hệ thống
+
+
+Miễn phí
+
+
+0 VNĐ
+
+
+2
+
+
+Three.js &amp; R3F
+
+
+Kết xuất đồ họa 3D WebGL
+
+
+Miễn phí
+
+
+0 VNĐ
+
+
+3
+
+
+Rapier Physics Engine
+
+
+Mô phỏng tương tác vật lý trực thời
+
+
+Miễn phí
+
+
+0 VNĐ
+
+
+4
+
+
+Gemini API (Google)
+
+
+AI hỗ trợ tương tác và gia sư
+
+
+Gói giáo dục
+
+
+0 VNĐ
+
+
+5
+
+
+Vercel/GitHub Pages
+
+
+Máy chủ lưu trữ và triển khai web
+
+
+Gói miễn phí
+
+
+0 VNĐ
+
+
+
+
+
+
+
+
+Tổng chi phí phần mềm
+
+
+
+
+
+0 VNĐ
+
+
+• Cách lắp ráp, lắp đặt sản phẩm, tác giả mất bao lâu để tạo ra sản phẩm:
+
+
+Quy trình phát triển sản phẩm được tiến hành qua các giai đoạn logic chặt chẽ trong tổng thời gian nghiên cứu và hoàn thiện khoảng 12 tuần:
+
+
+Giai đoạn 1: Thiết lập Core Engine (Kiến trúc nền tảng): Xây dựng cấu trúc khung sườn ứng dụng, em đã đi tham quan các phòng thí nghiệm ở trường em, và cả xã em học để biết thêm các vấn đề mắc phải. Sau đó em đã lên plan, tìm hiểu các thư viện, và các ứng dụng, tài nguyên hỗ trợ.
+
+
+Giai đoạn 2: Lập trình các Module Vật lý (14 phòng lab): 
+
+
+🔩 Cơ học.
+
+
+Quan sát thực tế: Trong giờ thực hành, học sinh thường chỉ được xem giáo viên làm mẫu thí nghiệm con lắc đơn một lần với duy nhất một chiều dài dây cố định. Các thí nghiệm nâng cao như con lắc kép hỗn loạn hay con lắc từ tính không thể thực hiện tại trường vì nguy hiểm và tốn kém, vầ không thể hiện được các đồ thị năng lượng đi kèm các thí nghiệm. 
+
+
+Giải pháp: Xây dựng mô hình dao động tương tác trên web, học sinh tự tay kéo thả vật, thay đổi chiều dài dây, khối lượng, lực cản môi trường bằng thanh trượt. 
+
+
+Kết quả: Học sinh tự mình quan sát trực tiếp sự thay đổi chu kỳ, biên độ và đồ thị năng lượng — điều không bao giờ thực hiện được trong phòng lab thật.
+
+
+
+
+🌡️ Nhiệt học.
+
+
+Quan sát thực tế: Thí nghiệm chất khí trong chương trình hầu như chỉ dừng ở hình vẽ trong sách vì dụng cụ piston, bình áp suất tại trường thiếu hoặc hỏng. Học sinh không hình dung được tại sao nén khí lại nóng lên hay giãn nở lại lạnh đi.
+
+
+Giải pháp: Xây dựng phòng thí nghiệm nhiệt học ảo với bình piston, nơi từng phân tử khí chuyển động hiển thị trực quan. Học sinh kéo pittông để nén/giãn và thấy nhiệt độ, áp suất, thể tích thay đổi theo thời gian thực và em cũng đã thiết kế các trường hợp khác nhau phù hợp với mọi dạng bài và chuyên đề. 
+
+
+Kết quả: Học sinh tự phát hiện và kiểm chứng các định luật Boyle, Gay-Lussac, Charles và chu trình Carnot ngay trên màn hình mà không cần bất kỳ dụng cụ nào, đảm bảo an toàn tuyệt đối. 
+
+
+
+
+🔦 Quang học.
+
+
+Quan sát thực tế: Thí nghiệm giao thoa ánh sáng Young là thí nghiệm quan trọng nhất của Vật lý 12 nhưng hầu hết trường học không có bộ dụng cụ laser khe đôi. Khi giáo viên chiếu hình ảnh vân sáng/tối tĩnh trên màn chiếu, học sinh không hiểu tại sao thay đổi bước sóng ánh sáng lại làm thay đổi khoảng vân. Ngay cả em khi được học cũng không thể hiểu được khi giải các bài khó hơn. 
+
+
+Giải pháp: Xây dựng thí nghiệm giao thoa tương tác (Young, Newton, Michelson, Fresnel, Nêm không khí, Màng mỏng) kèm hệ thống vẽ đường tia sáng động mỗi thí nghiệm em sẽ tra cứu xem mô hình thí nghiệm như nào để em làm. Nên học sinh có thể phần nào đó hiểu được các thí nghiệm đó mặc dù không được trải nghiệm. Ở phần này em cũng được sự hỗ trợ của một anh hsgqg Lí cùng kiểm tra và thử nghiệm xem có phù hợp chưa. 
+
+
+Kết quả: Học sinh tự mình rút ra được công thức từ quan sát, thay vì phải học thuộc lòng — đây là cách tiếp cận đúng tinh thần khoa học mà thí nghiệm thật không cho phép vì không thể thay đổi bước sóng, và các vấn đề hay được đề cập trong các bài toán. 
+
+
+
+
+⚡ Điện học (Mạch điện Kirchhoff)
+
+
+Quan sát thực tế: Khi học sinh lắp mạch điện sai trong phòng thực hành, hậu quả là chập cháy điện trở, nổ tụ điện, thậm chí gây nguy hiểm. Vì vậy, giáo viên thường không cho học sinh tự tay mắc mạch phức tạp mà chỉ quan sát. Học sinh không có cơ hội tìm hiểu điều gì xảy ra khi thay đổi giá trị điện trở trong mạch cầu Wheatstone hay mạch RLC.
+
+
+Giải pháp: Xây dựng phòng thí nghiệm mạch điện ảo hoàn toàn an toàn, cho phép học sinh tự do thay đổi mọi linh kiện, kể cả cố tình tạo đoản mạch hay đảo cực nguồn mà không gây hậu quả gì.
+
+
+Kết quả: Học sinh có thể thực hành không giới hạn số lần, đọc ngay giá trị điện áp và dòng điện tại từng nhánh mạch, từ đó tự kiểm chứng định luật Kirchhoff và hiểu sâu hơn bài học trước khi vào phòng thực hành thật.
+
+
+Giai đoạn 3: Tích hợp Trí tuệ Nhân tạo &amp; PKM: Kết nối API Gemini, thiết lập prompt hướng dẫn AI đóng vai giáo sư ôn hòa, em cũng xử dụng thêm các thư viện và bộ skills tích hợp vào cho AI có thể trả lời chính xác đúng trọng tâm hơn, ngoài ra thì cũng giúp cho AI khi viết các công thức khó mắc sai sót vì thường AI hay bị form. Xây dựng Second Brain, vì em nhận thấy nên có thêm một công cụ hỗ trợ các bạn học tập, nên em đã tham khảo thêm các trang em hay học như Quizlet, Wayground.. để có thể sao chép và mở rộng 1 vài tính năng tiêu biểu mà em thấy cần thiết. 
+
+
+Giai đoạn 4: Kiểm thử chất lượng toàn diện: Chạy thử nghiệm tự động hóa phòng lab, tối ưu hóa tốc độ tải và hiệu năng máy đạt từ 45-60 FPS mượt mà và kiểm soát mức sai số vật lý lý tưởng dưới 5%. Em đã sử dụng 1 thư viện hỗ trợ cho việc thao tác trên trình duyệt tự động và viết prompt, chương trình cho công cụ hoạt động để sữa các lỗi cơ bản, rồi mới đem thử nghiệm link công khai cho các bạn ở trường và ở xã em học để tham gia trải nghiệm và report lại cho em các vấn đề còn tồn động, 
+
+
+8. Nguyên tắc hoạt động, vận hành của các mô hình, sản phẩm dự thi:
+
+
+• Nguyên tắc vận hành dành cho người dùng:
+
+
+Trực quan hóa qua thao tác trực tiếp: Người dùng truy cập trang web, chọn phòng lab từ bảng điều khiển. Học sinh kéo thả các vật thể (quả bóng, quả nặng, thấu kính) hoặc nối dây thiết lập mạch điện trên màn hình tương tác.
+
+
+Điều khiển tham số linh hoạt: Thay đổi tức thời các biến số vật lý thông qua các thanh trượt (slider) và hộp nhập số (như khối lượng, chiều dài dây, điện dung, chiết suất...).
+
+
+Telemetry &amp; Đồ thị trực thời: Các chỉ số vật lý ẩn được hiển thị số liên tục và vẽ trực tiếp lên đồ thị động theo thời gian thực.
+
+
+Tương tác với AI Gia Sư: Học sinh nhấp chọn biểu tượng AI trợ giúp, đặt câu hỏi về hiện tượng đang thực hiện để nhận được sự phân tích, giảng giải trực tiếp dựa trên các số liệu của phòng lab.
+
+
+• Nguyên lý hoạt động khoa học bên trong phần mềm:
+
+
+Mô hình hóa hiện tượng bằng các định luật và phương trình vật lí.
+
+
+Biểu diễn trạng thái hệ bằng các đại lượng vật lí đặc trưng.
+
+
+Sử dụng các phương pháp số để giải phương trình, vì trong quá trình học em cũng sử dụng công cụ gemini để hỗ trợ và các công cụ khác nên em có thể tìm ra các phương pháp nhanh hơn để có thể giúp AI giải các bài toán và không tốn quá nhiều thời gian như bình thường. 
+
+
+Tuân thủ các định luật bảo toàn và các quy luật tương tác vật lí.
+
+
+Chuyển kết quả tính toán thành hình ảnh, đồ thị và dữ liệu trực quan phục vụ quan sát và phân tích, để AI và con người có thể cùng đọc và hiểu được. 
+
+
+9. Khả năng áp dụng của sản phẩm:
+
+
+• Sản phẩm, mô hình đã được ứng dụng vào thực tế:
+
+
+Địa điểm và thời gian thử nghiệm: Tại phòng học STEM và các tiết học Vật lý chính khóa khối 10, 11, 12 của Trường THPT chuyên Nguyễn Tất Thành, tỉnh Quảng Ngãi trong giai đoạn học kỳ II năm học 2025 - 2026 và cả các lớp học thêm những buổi ôn thi hsg. 
+
+
+Hình thức triển khai: Giáo viên sử dụng màn hình máy chiếu trình diễn bài giảng sinh động; học sinh sử dụng máy tính hoặc điện thoại quét mã QR truy cập trang web để tự mình thực hành thảo luận nhóm.
+
+
+• Sản phẩm đã giúp tác giả giải quyết những vấn đề gì trong học tập, vui chơi và sinh hoạt hằng ngày:
+
+
+Trong học tập: Giúp học sinh thấu hiểu sâu sắc bản chất hiện tượng (pha dao động, sự truyền sóng, đặc tính dòng điện) thông qua trực quan đồ thị thay vì học vẹt.
+
+
+Trong giảng dạy: Giúp giáo viên thực hiện bài giảng sinh động, không mất thời gian thiết lập thiết bị cơ học cồng kềnh, dễ dàng mô phỏng các thí nghiệm biên cực hạn (như tăng điện thế lên hàng ngàn vôn) điều phòng thực tế không thể làm được, ngoài ra có thể mở rộng thêm các mô hình thí nghiệm của những môn hoc tự nhiên khác ngoài môn vật lí. 
+
+
+Đảm bảo an toàn và tiết kiệm tài chính: Khắc phục tình trạng thiếu thốn dụng cụ ở các điểm trường miền núi Quảng Ngãi nhờ phân phối trực tuyến miễn phí 0 VNĐ. Triệt tiêu hoàn toàn rủi ro rơi vỡ, chập cháy điện, tạo môi trường tự học an toàn 100%.
+
+
+Tạo ra các thí nghiệm mới phù hợp với các bài tập mới phát sinh, không đóng khung trong các thí nghiệm của SGK, hỗ trợ giáo viên trong việc tạo ra minh họa cho bài học.
+
+
+10. Phụ lục:
+
+
+• Danh sách hình ảnh minh họa giao diện sản phẩm và hình ảnh buổi học áp dụng:
+
+
+
+
+
+190517867650
+
+
+
+
+
+190513124200
+
+
+
+
+
+
+
+
+• Bảng so sánh tính năng hệ thống:
+
+
+Bảng 2: Bảng đối chiếu tính năng giữa các phương pháp học tập thực hành
+
+
+Tiêu chí so sánh
+
+
+Thí nghiệm truyền thống
+
+
+PhET Simulations
+
+
+Physical Lab (Sản phẩm)
+
+
+Không gian tương tác
+
+
+- 3D thực tế ngoài đời. - Hạn chế số lượng dụng cụ.
+
+
+- Chủ yếu là 2D phẳng. - Thiết kế đơn giản.
+
+
+- Trực quan đa chiều sinh động. - Không gian 3D WebGL.
+
+
+Gia sư ảo AI
+
+
+- Không hỗ trợ.
+
+
+- Không hỗ trợ.
+
+
+- Tích hợp AI Virtual Tutor. - Cá nhân hóa việc tự học.
+
+
+Hệ thống liên kết (PKM)
+
+
+- Không hỗ trợ.
+
+
+- Không hỗ trợ.
+
+
+- Second Brain &amp; Roadmap. - Liên kết lý thuyết và lab.
+
+
+Giá thành tiếp cận
+
+
+- Rất tốn kém chi phí sắm mới.
+
+
+- Miễn phí.
+
+
+- Miễn phí hoàn toàn (0 VNĐ). - Triển khai diện rộng dễ dàng.
+
+
+Độ an toàn thực hành
+
+
+- Có nguy cơ chập điện, rơi vỡ.
+
+
+- An toàn tuyệt đối.
+
+
+- An toàn tuyệt đối 100%.
+
+
+Độ chính xác toán lý
+
+
+- Sai số lớn do hao mòn thiết bị.
+
+
+- Sai số trung bình.
+
+
+- Sai số cực thấp (&lt;5%). - Tích hợp bộ giải số RK4- 1 công thức toán học. 
+
+
+• Yêu cầu đối với mô hình, sản phẩm (Chuyển đổi phù hợp cho nền tảng số):
+
+
+Tính chân thực: Các mô phỏng chuyển động dựa trên hệ phương trình vật lý tự nhiên chuẩn mực, đảm bảo phản ánh chính xác tỉ lệ giá trị thực nghiệm thay vì các tương tác hoạt họa giả lập.
+
+
+Tính thẩm mỹ: Giao diện thiết kế theo triết lý tối giản (Minimalism) với hệ màu sắc dịu mát mắt, cân đối, bố trí nút chức năng khoa học, hỗ trợ cả chế độ Light Mode và Dark Mode.
+
+
+Tính vững chắc: Phần mềm có độ bền bỉ mã nguồn tối ưu, xử lý ngoại lệ hoàn hảo, không bị đơ/lag hay crash ứng dụng ngay cả khi người dùng nhập các thông số cực đoan vượt biên.
+
+2324100647700
+
+

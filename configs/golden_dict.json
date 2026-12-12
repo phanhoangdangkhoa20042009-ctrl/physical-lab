@@ -1,0 +1,25 @@
+{
+    "app_name": "Physical Lab",
+    "main_screen_keywords": [
+        "Welcome",
+        "Capture Screen",
+        "Settings",
+        "Physical Lab",
+        "Antigravity"
+    ],
+    "settings_screen_keywords": [
+        "Language",
+        "Close",
+        "English"
+    ],
+    "forbidden_words": [
+        "Error",
+        "Exception",
+        "Crash",
+        "Undefined"
+    ],
+    "expected_fonts": {
+        "header": "Arial",
+        "body": "Segoe UI"
+    }
+}

@@ -1,0 +1,6 @@
+numpy
+opencv-python
+pywinauto
+pytesseract
+# For VM management (optional, if extending beyond subprocess)
+# python-vagrant

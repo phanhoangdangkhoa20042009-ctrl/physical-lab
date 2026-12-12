@@ -1,0 +1,756 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@config "./tailwind.config.js";
+
+@layer base {
+  :root {
+    /* DEFAULT THEME: SignCam Hat Vintage Paper & Skeuomorphic Doodle Lab */
+    --bg-primary: #FAF7F0;
+    --bg-secondary: #F4EEDF;
+    --text-primary: #263D5B;
+    --text-secondary: #475569;
+    --glass-border: rgba(38, 61, 91, 0.2);
+    --glass-surface: rgba(255, 255, 255, 0.9);
+
+    /* Palette Colors: Cam (Solar Orange), Vàng kim (Astral Gold), Đỏ (Supernova Red) */
+    --color-accent-primary: #f97316;
+    /* Solar Orange 500 */
+    --color-accent-secondary: #f59e0b;
+    /* Astral Gold 500 */
+    --color-accent-danger: #ef4444;
+    /* Supernova Crimson 500 */
+    --color-accent-glow: rgba(249, 115, 22, 0.5);
+    --color-gold-glow: rgba(245, 158, 11, 0.5);
+
+    /* Dynamic CSS Variables for Components */
+    --cursor-x: 0px;
+    --cursor-y: 0px;
+    --card-x: 0px;
+    --card-y: 0px;
+    --card-opacity: 0;
+  }
+
+  /* LIGHT THEME OVERRIDES */
+  :root.light {
+    --bg-primary: #f8fafc;
+    /* Slate 50 */
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    /* Slate 900 */
+    --text-secondary: #475569;
+    /* Slate 600 */
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --glass-surface: rgba(255, 255, 255, 0.7);
+    /* Frosted glass look */
+    --color-accent-glow: rgba(99, 102, 241, 0.2);
+  }
+
+  /* COLOR PALETTES */
+  :root.theme-ocean {
+    --color-accent-primary: #06b6d4;
+    /* Cyan 500 */
+    --color-accent-secondary: #3b82f6;
+    /* Blue 500 */
+    --color-accent-glow: rgba(6, 182, 212, 0.5);
+  }
+
+  :root.theme-sunset {
+    --color-accent-primary: #f97316;
+    /* Orange 500 */
+    --color-accent-secondary: #ec4899;
+    /* Pink 500 */
+    --color-accent-glow: rgba(249, 115, 22, 0.5);
+  }
+
+  :root.theme-forest {
+    --color-accent-primary: #10b981;
+    /* Emerald 500 */
+    --color-accent-secondary: #84cc16;
+    /* Lime 500 */
+    --color-accent-glow: rgba(16, 185, 129, 0.5);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Quicksand', sans-serif;
+    /* Use variables for gradient if possible, but keep simple for now */
+    background-image:
+      radial-gradient(circle at 15% 50%, var(--color-accent-secondary), transparent 50%),
+      radial-gradient(circle at 85% 30%, var(--color-accent-primary), transparent 50%);
+    background-size: cover;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+
+  html,
+  #root {
+    height: 100%;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* Z-INDEX LAYERING SYSTEM */
+  .z-canvas { z-index: 0; }
+  .z-ui-base { z-index: 10; }
+  .z-ui-popup { z-index: 50; }
+  .z-ui-top { z-index: 100; }
+
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.03);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .glass-panel-heavy {
+    background-color: rgba(15, 23, 42, 0.75);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-panel-subtle {
+    background-color: rgba(255, 255, 255, 0.02);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
+    backdrop-filter: blur(8px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Zen Mode Utilities */
+  body.zen-mode .sidebar-container,
+  body.zen-mode .top-nav,
+  body.zen-mode .dashboard-header {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  body.zen-mode .zen-content {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    padding: 2rem;
+    background: #050510;
+    /* Ensure solid background in Zen Mode */
+  }
+
+  .star {
+    @apply absolute bg-white rounded-full opacity-30 animate-[twinkle_4s_infinite_ease-in-out];
+  }
+
+  .glow-border {
+    @apply animate-[glow-pulse_3s_infinite];
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-white to-primary;
+  }
+
+  .card-spotlight-bg {
+    background: radial-gradient(600px circle at var(--card-x) var(--card-y), rgba(255, 255, 255, 0.1), transparent 40%);
+    opacity: var(--card-opacity);
+  }
+
+  .card-border-bg {
+    background: radial-gradient(400px circle at var(--card-x) var(--card-y), rgba(6, 182, 212, 0.15), transparent 40%);
+    opacity: var(--card-opacity);
+  }
+
+  .cursor-core-bg {
+    background-color: var(--cursor-bg-color, rgba(255, 255, 255, 0.8));
+    transform: scale(var(--cursor-scale, 1));
+  }
+
+  .liquid-text {
+    filter: url(#liquid-flow);
+  }
+
+  .lab-text-stroke {
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.5));
+  }
+
+  .history-bg {
+    background-image: var(--history-bg-image);
+  }
+
+  /* COSMIC DOODLE UTILITIES */
+  .doodle-border {
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+
+  .doodle-border-sm {
+    border-radius: 120px 10px 110px 10px/10px 110px 10px 120px;
+  }
+
+  .cosmic-glow-gold {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.4), inset 0 0 15px rgba(245, 158, 11, 0.15);
+  }
+
+  .cosmic-glow-orange {
+    box-shadow: 0 0 25px rgba(249, 115, 22, 0.4), inset 0 0 15px rgba(249, 115, 22, 0.15);
+  }
+
+  .cosmic-glow-red {
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.4), inset 0 0 15px rgba(239, 68, 68, 0.15);
+  }
+
+  .doodle-dashed {
+    border-style: dashed;
+    border-dash-array: 6px 4px;
+  }
+
+  /* COSMIC BLUEPRINT GRID & CLEAN SLATES */
+  .cosmic-blueprint-grid {
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .blueprint-card {
+    background-color: rgba(14, 10, 16, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    position: relative;
+    backdrop-filter: blur(12px);
+    transition: all 0.25s ease-out;
+  }
+  .blueprint-card:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(249, 115, 22, 0.15);
+  }
+
+  .blueprint-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: rgba(245, 158, 11, 0.6);
+  }
+}
+
+@theme {
+  --animate-twinkle: twinkle 4s infinite ease-in-out;
+  --animate-glow-pulse: glow-pulse 3s infinite;
+
+  @keyframes twinkle {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.8;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes glow-pulse {
+
+    0%,
+    100% {
+      border-color: rgba(139, 92, 246, 0.3);
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.1);
+    }
+
+    50% {
+      border-color: rgba(139, 92, 246, 0.6);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* ===== ABSOLUTE ZERO LABORATORY — DESIGN SYSTEM ===== */
+@layer base {
+  :root {
+    --bg-deep: #0e1416;
+    --bg-panel: rgba(27, 33, 34, 0.85);
+    --bg-panel-high: rgba(37, 43, 45, 0.9);
+    --bg-input: rgba(0, 0, 0, 0.4);
+    --neon-cyan: #4cd7f6;
+    --neon-cyan-dim: #06b6d4;
+    --neon-cyan-faint: rgba(76, 215, 246, 0.1);
+    --electric-blue: #adc6ff;
+    --electric-blue-dim: #3b82f6;
+    --amber: #ffb873;
+    --amber-dim: #e89337;
+    --success: #4ade80;
+    --error: #f87171;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-active: rgba(76, 215, 246, 0.6);
+    --border-hover: rgba(255, 255, 255, 0.15);
+    --glow-cyan: 0 0 8px rgba(76, 215, 246, 0.5), 0 0 20px rgba(6, 182, 212, 0.25);
+    --glow-cyan-sm: 0 0 4px rgba(76, 215, 246, 0.4);
+    --glow-blue: 0 0 8px rgba(59, 130, 246, 0.4);
+    --glow-amber: 0 0 8px rgba(255, 184, 115, 0.4);
+    --font-ui: 'Geist', 'Inter', system-ui, sans-serif;
+    --font-data: 'JetBrains Mono', 'Fira Code', monospace;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+    --blur-panel: blur(16px);
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+  }
+}
+
+@layer components {
+  /* === GLASS PANEL === */
+  .glass-panel {
+    background: var(--bg-panel);
+    backdrop-filter: var(--blur-panel);
+    -webkit-backdrop-filter: var(--blur-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .glass-panel-high {
+    background: var(--bg-panel-high);
+    backdrop-filter: var(--blur-panel);
+    -webkit-backdrop-filter: var(--blur-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  /* === LED READOUT === */
+  .led-readout {
+    font-family: var(--font-data);
+    background: var(--bg-input);
+    border: 1px solid rgba(76, 215, 246, 0.2);
+    border-radius: var(--radius-sm);
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+    padding: 6px 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .led-readout.amber { color: var(--amber); text-shadow: 0 0 8px var(--amber); border-color: rgba(255, 184, 115, 0.2); }
+  .led-readout.white { color: #dee3e6; text-shadow: none; border-color: var(--border-subtle); }
+
+  /* === NEON SLIDER === */
+  .neon-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(76, 215, 246, 0.15);
+    border-radius: var(--radius-full);
+    outline: none;
+    cursor: pointer;
+    position: relative;
+  }
+  .neon-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .neon-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 12px rgba(76, 215, 246, 0.8), 0 0 20px rgba(6, 182, 212, 0.25);
+  }
+  .neon-slider:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .neon-slider:disabled::-webkit-slider-thumb {
+    background: #666;
+    box-shadow: none;
+  }
+
+  /* === NEON CHECKBOX === */
+  .neon-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--neon-cyan-dim);
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+    cursor: pointer;
+    position: relative;
+    box-shadow: var(--glow-cyan-sm);
+    transition: all var(--transition-fast);
+  }
+  .neon-checkbox:checked {
+    background: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+  }
+  .neon-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #050510;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .neon-checkbox:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* === LAB TAB (sidebar navigation) === */
+  .lab-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    border-left: 2px solid transparent;
+    color: #869397;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .lab-tab:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #dee3e6;
+    border-left-color: var(--border-hover);
+    transform: translateX(2px);
+  }
+  .lab-tab.active {
+    background: rgba(76, 215, 246, 0.08);
+    color: var(--neon-cyan);
+    border-left-color: var(--neon-cyan);
+    box-shadow: inset 0 0 12px rgba(76, 215, 246, 0.05);
+  }
+  /* Alias for React className usage */
+  .lab-tab-active {
+    background: rgba(76, 215, 246, 0.10) !important;
+    color: var(--neon-cyan) !important;
+    border-left: 2px solid var(--neon-cyan) !important;
+    box-shadow: inset 0 0 16px rgba(76, 215, 246, 0.08), var(--glow-cyan-sm) !important;
+  }
+
+  /* === BUTTONS === */
+  .btn-primary {
+    background: var(--neon-cyan);
+    color: #001f26;
+    font-weight: 700;
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 8px 20px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--glow-cyan-sm);
+  }
+  .btn-primary:hover { box-shadow: var(--glow-cyan); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); box-shadow: none; }
+
+  .btn-ghost {
+    background: transparent;
+    color: #bcc9cd;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+  .btn-ghost:hover { border-color: var(--border-hover); color: #dee3e6; background: rgba(255,255,255,0.04); }
+
+  .btn-danger { border-color: rgba(248, 113, 113, 0.4); color: #f87171; }
+  .btn-danger:hover { border-color: #f87171; background: rgba(248, 113, 113, 0.08); }
+
+  /* === TOGGLE SWITCH === */
+  .toggle-switch {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+  }
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    left: 2px; top: 2px;
+    background: #869397;
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+  }
+  .toggle-switch input:checked + .toggle-slider {
+    background: rgba(76, 215, 246, 0.25);
+    border-color: var(--neon-cyan-dim);
+    box-shadow: var(--glow-cyan-sm);
+  }
+  .toggle-switch input:checked + .toggle-slider::before {
+    background: var(--neon-cyan);
+    transform: translateX(16px);
+    box-shadow: 0 0 4px var(--neon-cyan);
+  }
+
+  /* === SECTION DIVIDER === */
+  .section-divider {
+    font-family: var(--font-data);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3d494c;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 8px;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-led { animation: pulse-led 2s ease-in-out infinite; }
+  .animate-glow { animation: glow-breathe 3s ease-in-out infinite; }
+  .animate-fadein { animation: fadeInTab 0.2s ease-out; }
+
+  /* Custom scrollbar - dark themed */
+  .custom-scroll::-webkit-scrollbar { width: 4px; }
+  .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(76, 215, 246, 0.2);
+    border-radius: 9999px;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(76, 215, 246, 0.4);
+  }
+}
+
+@theme {
+  @keyframes pulse-led {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  @keyframes glow-breathe {
+    0%, 100% { box-shadow: var(--glow-cyan); }
+    50% { box-shadow: var(--glow-cyan-sm); }
+  }
+  @keyframes fadeInTab {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* HomeView glass components */
+.glass-warm {
+  background: rgba(74, 29, 104, 0.3);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.light .glass-warm {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+html.light .dark-only {
+  display: none !important;
+}
+
+/* 3D Card Flip & Perspective Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* =========================================================================
+   SIGNCAM HAT AESTHETIC — SKEUOMORPHIC DOODLE & TACTILE PHYSICAL SYSTEM
+   ========================================================================= */
+
+:root {
+  --landing-ink: #263D5B;               /* Mực xanh hải quân đặc trưng */
+  --landing-bg: #FAF7F0;                /* Giấy kem cổ điển */
+  --landing-card: #FFFFFF;              /* Thẻ trắng sứ sắc nét */
+  --landing-tray: #F4EEDF;              /* Khay nền phụ */
+  --landing-border: 2.5px solid #263D5B; /* Viền mực vật lý 2.5px */
+  --landing-shadow: 0 6px 0 #263D5B, 0 10px 20px rgba(38, 61, 91, 0.12); /* Bóng đổ cứng */
+  --btn-orange: #C83000;                /* Cam rực rỡ SignCam */
+  --btn-orange-shadow: #992400;         /* Đổ bóng nút cam */
+  --btn-amber: #B45309;                 /* Hổ phách / Vàng kim */
+  --btn-red: #DC2626;                   /* Đỏ năng lượng */
+}
+
+/* Nút bấm vật lý 3D cơ học lún thật */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.6rem;
+  font-family: 'Space Grotesk', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: var(--landing-border);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+.btn-3d-orange {
+  background: var(--btn-orange);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--btn-orange-shadow), 0 8px 16px rgba(200, 48, 0, 0.3);
+}
+.btn-3d-orange:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--btn-orange-shadow), 0 12px 20px rgba(200, 48, 0, 0.35);
+}
+.btn-3d-orange:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--btn-orange-shadow), 0 3px 6px rgba(200, 48, 0, 0.2);
+}
+
+.btn-3d-white {
+  background: #FFFFFF;
+  color: var(--landing-ink);
+  box-shadow: 0 5px 0 #263D5B, 0 8px 16px rgba(38, 61, 91, 0.12);
+}
+.btn-3d-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #263D5B, 0 12px 20px rgba(38, 61, 91, 0.16);
+  background: #F8FAFC;
+}
+.btn-3d-white:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #263D5B, 0 3px 6px rgba(38, 61, 91, 0.1);
+}
+
+.btn-3d-amber {
+  background: #F59E0B;
+  color: #1c1917;
+  box-shadow: 0 5px 0 #B45309, 0 8px 16px rgba(245, 158, 11, 0.25);
+}
+.btn-3d-amber:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #B45309, 0 12px 20px rgba(245, 158, 11, 0.3);
+}
+.btn-3d-amber:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #B45309, 0 3px 6px rgba(245, 158, 11, 0.15);
+}
+
+/* Thẻ đo lường 3 tầng */
+.meter-card {
+  background: var(--landing-card);
+  border: var(--landing-border);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--landing-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.meter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #263D5B, 0 14px 24px rgba(38, 61, 91, 0.15);
+}
+
+/* Tem nghiên cứu phòng lab đóng dấu nghiêng */
+.badge-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  background: #FEF9C3;
+  color: var(--landing-ink);
+  border: 2px solid var(--landing-ink);
+  border-radius: 9999px;
+  font-family: 'Space Grotesk', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: 0 3px 0 var(--landing-ink);
+  transform: rotate(-1.5deg);
+}
+
+/* Vệt bút dạ quang vàng — Nằm sạch sẽ ở chân chữ, tuyệt đối không che lấp nét chữ */
+.highlight-marker {
+  background: linear-gradient(transparent 72%, #FEF08A 72%);
+  padding: 0 4px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Khối viền xúc giác phòng thí nghiệm */
+.tactile-frame {
+  border: var(--landing-border);
+  box-shadow: var(--landing-shadow);
+  border-radius: 24px;
+  background: #FFFFFF;
+}
+
+.tactile-frame-dark {
+  border: 2.5px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 0 6px 0 rgba(245, 158, 11, 0.8), 0 10px 20px rgba(0, 0, 0, 0.5);
+  background: #140d0a;
+}

@@ -1,0 +1,13 @@
+{
+    "name": "physical-lab-api",
+    "version": "1.0.0",
+    "main": "api/gemini.js",
+    "scripts": {
+        "start": "node api/gemini.js"
+    },
+    "dependencies": {
+        "@google/generative-ai": "^0.24.1",
+        "express": "^4.18.2",
+        "cors": "^2.8.5"
+    }
+}

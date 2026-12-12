@@ -1,0 +1,34 @@
+{
+    "_comment": "Golden Dictionary for Antigravity Framework. Defines expected text elements for semantic screen states.",
+    "HomePage": [
+        "Capture Region",
+        "Capture Fullscreen",
+        "Settings",
+        "Gallery",
+        "Welcome User"
+    ],
+    "SettingsPage": [
+        "General",
+        "Appearance",
+        "Language",
+        "Save to Cloud",
+        "Version 1.0.0"
+    ],
+    "EditorModal": [
+        "Crop",
+        "Blur",
+        "Add Text",
+        "Save",
+        "Cancel"
+    ],
+    "AboutDialog": [
+        "Antigravity Screen Capture",
+        "Copyright 2026",
+        "Developed by GenAI"
+    ],
+    "Error_NoPermission": [
+        "Access Denied",
+        "Please run as administrator",
+        "OK"
+    ]
+}
